@@ -99,7 +99,7 @@ Any downstream service (e.g. Notification Service, Payment Service) can subscrib
 ## Project Structure
 
 ```
-src/main/java/com/yourname/orderservice/
+src/main/java/com/jkoehn90/orderservice/
 ├── controller/
 │   └── OrderController.java
 ├── service/
