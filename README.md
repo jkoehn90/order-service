@@ -80,7 +80,16 @@ All endpoints require a valid JWT token passed via the `Authorization: Bearer <t
 ```
 
 ### Order Statuses
-`PENDING` → `CONFIRMED` → `SHIPPED` → `DELIVERED` → `CANCELLED`
+
+```
+PENDING ──► CONFIRMED ──► SHIPPED ──► DELIVERED
+   │            │
+   └────────────┴──────► CANCELLED
+```
+
+Orders start as `PENDING`. They normally progress through `CONFIRMED` and `SHIPPED` to `DELIVERED`, and can be `CANCELLED` before they ship.
+
+> **Note:** The `PATCH /orders/{id}/status` endpoint currently accepts any valid status value. Enforcing the transitions above is a planned improvement.
 
 ## Kafka Events
 
@@ -99,7 +108,7 @@ Any downstream service (e.g. Notification Service, Payment Service) can subscrib
 ## Project Structure
 
 ```
-src/main/java/com/jkoehn90/orderservice/
+src/main/java/com/yourname/orderservice/
 ├── controller/
 │   └── OrderController.java
 ├── service/
